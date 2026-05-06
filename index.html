@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HUMAN CALORIES DETECTOR</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet"></script>
+</head>
+<body>
+    <div class="glass-panel">
+        <header>
+            <h1>HUMAN CALORIES DETECTOR</h1>
+            <p>AI-Driven Personal Nutrition & Calorie Gap Analysis</p>
+        </header>
+
+        <section class="user-profile">
+            <h3>1. Set Your Daily Goal</h3>
+            <div class="input-row">
+                <input type="number" id="userWeight" placeholder="Weight (kg)">
+                <input type="number" id="userHeight" placeholder="Height (cm)">
+                <input type="number" id="userAge" placeholder="Age">
+                <select id="userGender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+            </div>
+            <button onclick="calculateDailyNeed()" class="action-btn">Set Daily Target</button>
+            <div id="targetDisplay" class="target-box hidden">
+                Daily Target: <span id="targetVal">0</span> kcal
+            </div>
+        </section>
+
+        <section class="ai-detector">
+            <h3>2. Scan Your Meal</h3>
+            <div class="upload-area" id="drop-zone">
+                <p>Click or Drop Food Image</p>
+                <input type="file" id="imageUpload" accept="image/*" hidden>
+            </div>
+            <img id="imagePreview" src="" alt="Preview" class="hidden">
+            <div id="loader" class="hidden"><div class="spinner"></div> Scanning...</div>
+        </section>
+
+        <section id="results" class="results-panel hidden">
+            <div class="result-card">
+                <h4>Analysis Results</h4>
+                <p>Detected: <strong id="foodName">---</strong></p>
+                <p>This Meal: <strong id="mealCals">0</strong> kcal</p>
+                <hr>
+                <p>Remaining Daily Need: <strong id="remainingCals">---</strong> kcal</p>
+                <div id="recommendationBox" class="suggestion-card">
+                    <h5>Recommended to complete your goal:</h5>
+                    <p id="foodSuggestions">---</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
